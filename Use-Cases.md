@@ -1139,39 +1139,39 @@ When user updates the details of his or her photos, a feedback task may be gener
      <mediaList>
       <media>
        <UID>1</UID>
-     <serviceId>0</serviceId>
-     <userId>1</userId>
+       <serviceId>0</serviceId>
+       <userId>1</userId>
        <url>http://fe.example.org/rest/ca/r?uid=1&amp;service_id=0</url>
        <credits>Creative Commons</credits>
        <name>Photo</name>
-     <description>ugly photo</description>
-     <visibility>PRIVATE</visibility>
-     <mediaType>PHOTO</mediaType>
-     <objectList>
-      <object>
-       <objectId>123</objectId>
-       <objectType>KEYWORD</objectType>
-       <status>USER_REJECTED</status>
-       <backendId>0</backendId>
-       <value>cute</value>
-       <confidence>1</confidence>
-       <rank>0</rank>
-       <visualObjectId>1</visualObjectId>
+       <description>ugly photo</description>
+       <visibility>PRIVATE</visibility>
        <mediaType>PHOTO</mediaType>
-      </object>
-      <object>
-       <objectId>124</objectId>
-       <objectType>KEYWORD</objectType>
-       <status>USER_CONFIRMED</status>
-       <backendId>0</backendId>
-       <value>ugly</value>
-       <name>hideous</name>
-       <confidence>1</confidence>
-       <rank>0</rank>
-       <visualObjectId>1</visualObjectId>
-       <mediaType>PHOTO</mediaType>
-      </object>
-     </objectList>
+       <objectList>
+        <object>
+         <objectId>123</objectId>
+         <objectType>KEYWORD</objectType>
+         <status>USER_REJECTED</status>
+         <backendId>0</backendId>
+         <value>cute</value>
+         <confidence>1</confidence>
+         <rank>0</rank>
+         <visualObjectId>1</visualObjectId>
+         <mediaType>PHOTO</mediaType>
+        </object>
+        <object>
+         <objectId>124</objectId>
+         <objectType>KEYWORD</objectType>
+         <status>USER_CONFIRMED</status>
+         <backendId>0</backendId>
+         <value>ugly</value>
+         <name>hideous</name>
+         <confidence>1</confidence>
+         <rank>0</rank>
+         <visualObjectId>1</visualObjectId>
+         <mediaType>PHOTO</mediaType>
+        </object>
+       </objectList>
       </media>
      </mediaList>
     </taskDetails>
