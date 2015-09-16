@@ -1236,4 +1236,241 @@ When user updates the details of his or her photos, a feedback task may be gener
     <response method="taskFinished" service="ca">
      <status>ok</status>
     </response>
+
+## 3.11 User Feedback - Face Recognition
+
+Content-Based Analysis (section 3.1) combined with User Feedback (section 3.10). The only difference is in the transferred visual object metadata. As with the regular feedback, the back-end may (if it wants to update previously submitted metadata, or submit new metadata) or may not respond to the feedback provided by the user by calling _taskFinished_ on the front-end. Responding with a proper status code without results is accepted and will simply update the task status on the front-end.
+
+### 3.11.1 Diagrams
+
+![User Feedback Face](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_feedback_face.png)
+
+### 3.11.2 Examples
+
+**taskFinished (Analysis Back-end -> Front-end):**
+
+    Note that the user feedback is not initiated by the taskFinished call from the analysis back-end. In the example case the first taskFinished call simply illustrates the fact that the original metadata have been (in this use case) been provided by a finished analysis task. The feedback task is generated based on the updated metadata provided by the user in the updatePhotos call. In this case, the initial metadata provided by the back-end is an unknown face, as shown in the example code below (the object element could also include an empty value element).
+    
+    Example Query:
+    
+    POST /rest/ca/taskFinished
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskResults>
+     <taskId>0</taskId>
+     <taskType>ANALYSIS</taskType>
+     <backendId>0</backendId>
+     <status>COMPLETED</status>
+     <message>Analysis completed successfully.</message>
+     <mediaList>
+      <media>
+       <UID>2</UID>
+       <backendStatusList>
+        <backendStatus>
+         <backendId>0</backendId>
+         <status>COMPLETED</status>
+         <message>Recognized an unknown face.</message>
+        </backendStatus>
+       </backendStatusList>
+       <objectList>
+        <object>
+         <objectId>124</objectId>
+         <objectType>FACE</objectType>
+         <status>CANDIDATE</status>
+         <backendId>0</backendId>
+         <confidence>0.75</confidence>
+         <rank>0</rank>
+         <mediaType>PHOTO</mediaType>
+        </object>
+       </objectList>
+      </media>
+     </mediaList>
+    </taskResults>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="taskFinished" service="ca">
+     <status>ok</status>
+    </response>
+    
+**getPhotos (Client -> Front-end):**
+
+    Note that the client could have received the metadata of the photo in question by any number of ways (such as a result of a search query), and getPhotos is used here only for an example.
+    
+    Example Query:
+    
+    GET /rest/ca/getPhotos?uid=2&datagroups=all
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="getPhotos" service="ca">
+     <status>ok</status>
+     <mediaList>
+      <media>
+       <UID>2</UID>
+       <serviceId>0</serviceId>
+       <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=2&amp;service_id=0</url>
+       <visibility>PRIVATE</visibility>
+       <mediaType>PHOTO</mediaType>
+       <objectList>
+        <object>
+         <objectId>124</objectId>
+         <objectType>FACE</objectType>
+         <status>CANDIDATE</status>
+         <backendId>0</backendId>
+         <confidence>0.75</confidence>
+         <rank>0</rank>
+         <visualObjectId>1</visualObjectId>
+         <mediaType>PHOTO</mediaType>
+        </object>
+       </objectList>
+      </media>
+     </mediaList>
+    </response
+    
+**updatePhotos (Client -> Front-end):**
+
+    If the user wants to update the recognized face with a proper value (name, “Jack”, in the example), he can do so by using the updatePhotos method, as seen in the example below. User can also return other status information, such as “USER_REJECTED”, if he/she deems that the information provided by the back-end was incorrect.
+    
+    Example Query:
+    
+    POST /rest/ca/updatePhotos
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mediaList>
+     <media>
+      <UID>2</UID>
+      <serviceId>0</serviceId>
+      <userId>1</userId>
+      <visibility>PRIVATE</visibility>
+      <mediaType>PHOTO</mediaType>
+      <objectList>
+       <object>
+        <objectId>124</objectId>
+        <objectType>FACE</objectType>
+        <status>USER_CONFIMED</status>
+        <backendId>0</backendId>
+        <value>Jack</value>
+        <confidence>1</confidence>
+        <rank>0</rank>
+        <visualObjectId>1</visualObjectId>
+        <mediaType>PHOTO</mediaType>
+       </object>
+      </objectList>
+     </media>
+    </mediaList>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="updatePhotos" service="ca">
+     <status>ok</status>
+    </response>
+    
+**addTask (Front-end -> Analysis Back-end):**
+
+    Example Query:
+    
+    POST /rest/ca/addTask
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskDetails>
+     <taskId>1</taskId>
+     <taskType>FEEDBACK</taskType>
+     <backendId>0</backendId>
+     <userId>1</userId>
+     <userConfidence>1</userConfidence>
+     <callbackUri>http://fe.example.org/rest/ca/taskFinished</callbackUri>
+     <mediaList>
+      <media>
+       <UID>2</UID>
+       <serviceId>0</serviceId>
+       <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=2&amp;service_id=0</url>
+       <visibility>PRIVATE</visibility>
+       <mediaType>PHOTO</mediaType>
+       <objectList>
+        <object>
+         <objectId>124</objectId>
+         <objectType>FACE</objectType>
+         <status>USER_CONFIMED</status>
+         <backendId>0</backendId>
+         <value>Jack</value>
+         <confidence>1</confidence>
+         <rank>0</rank>
+         <visualObjectId>1</visualObjectId>
+         <mediaType>PHOTO</mediaType>
+        </object>
+       </objectList>
+      </media>
+     </mediaList>
+    </taskDetails>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="addTask" service="ca">
+     <status>ok</status>
+    </response>
+    
+**taskFinished (Analysis Back-end -> Front-end):**
+
+    Based on the feedback, the analysis back-end may update the visual objects it has previously submitted by calling taskFinished. In the example, if visual object with objectId 125 already exists, it is updated, if not, new object is associated with the photo (with objectId=125). In the example, another face with value “Jack” has been found in another photo.
+    
+    Example Query:
+    
+    POST /rest/ca/taskFinished
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskResults>
+     <taskId>1</taskId>
+     <taskType>FEEDBACK</taskType>
+     <backendId>0</backendId>
+     <status>COMPLETED</status>
+     <message>Feedback affected other photos.</message>
+     <mediaList>
+      <media>
+       <UID>3</UID>
+       <serviceId>0</serviceId>
+       <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=3&amp;service_id=0</url>
+       <status>COMPLETED</status>
+       <message>Face value updated based on user feedback.</message>
+       <objectList>
+        <object>
+         <objectId>125</objectId>
+         <objectType>KEYWORD</objectType>
+         <status>CANDIDATE</status>
+         <backendId>0</backendId>
+         <value>Jack</value>
+         <confidence>0.75</confidence>
+         <rank>0</rank>
+         <visualObjectId>1</visualObjectId>
+        </object>
+       </objectList>
+      </media>
+     </mediaList>
+    </taskResults>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="taskFinished" service="ca">
+     <status>ok</status>
+    </response>
     
