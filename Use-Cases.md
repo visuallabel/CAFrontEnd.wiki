@@ -915,3 +915,325 @@ _taskFinished_ call to update metadata on the front-end.
      <status>ok</status>
     </response>
     
+## 3.9 Twitter Profile Summarization
+
+This use case is for scheduling summarization tasks on the analysis back-ends. The tasks are generated automatically when user connects an external account with profile content, or when content of a previously connected account are synchronized with the Front-end.
+
+### 3.9.1 Diagrams
+
+![Twitter Profile Summarization](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_twitter_summarization.png)
+
+### 3.9.2 Examples
+
+This example assumes that account connection has already been made using the Front-end. The connecting process is not explained as it is performed by The Front-end’s internal functionality, and thus, is out of scope of this documentation.
+
+**addTask (Front-end -> Summarizer):**
+
+    Example Query:
+    
+    POST /rest/ca/addTask
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskDetails>
+     <taskId>1</taskId>
+     <taskType>TWITTER_PROFILE_SUMMARIZATION</taskType>
+     <backendId>0</backendId>
+     <userId>1</userId>
+     <callbackUri>http://fe.example.org/rest/ca/taskFinished</callbackUri>
+     <profile>
+      <userDetails>
+        <bio>czhXX</bio>
+        <favoritesCount>1992245036</favoritesCount>
+        <followersCount>993252504</followersCount>
+        <friendsCount>296699425</friendsCount>
+        <twitterId>1</twitterId>
+        <name>kfZmBq</name>
+        <screenName>bBsc13UxU</screenName>
+        <location>
+          <name>wlRMa</name>
+        </location>
+        <userId>8367131745868141232</userId>
+      </userDetails>
+      <statusMessageList>
+        <statusMessage>
+          <from>S9QNEwFnR</from>
+          <message>#BQtQp #KqT #rFA22 cg55 #su99 LIA 7PtLs #MAZv #4t9qBc6 zCMWL #AC1lyE #L29 XocJ9 9b6UzWWd0 #vUmUdItP aSZp5NuK KKnIfo soR MJVBXJC5 CRFvw0S</message>
+          <updatedTimestamp>1991-04-06T09:58:19+0300</updatedTimestamp>
+        </statusMessage>
+      </statusMessageList>
+      <photoDescriptionList>
+        <photoDescription>
+          <photoUID>55ba2f66-4f20-4843-9fba-0382c85f9ab1</photoUID>
+          <createdTimestamp>2014-03-30T09:53:13+0300</createdTimestamp>
+          <description>#83tGRK #AFT0 sI1Xi hWRNsR #PHT qWxF 3LB ZVP1n81P TIIM HUpp4Tp Mfxpw86eh WittXhz #WQ5MTP #bxabX #Uykk2RP #2iDgkKP xfyMR #uYfLyvP qJhZugRb3</description>
+          <from>gf6UaPve</from>
+          <source>vrYi</source>
+          <location>
+            <latitude>-22.0</latitude>
+            <longitude>132.0</longitude>
+          </location>
+        </photoDescription>
+      </photoDescriptionList>
+      <videoDescriptionList>
+        <videoDescription>
+          <createdTimestamp>1980-03-06T23:28:45.293+02:00</createdTimestamp>
+          <from>LLNb2Yq</from>
+          <description>oCKh7Gz #tgJN0M7qm ez4s2 h4Zeo GiY #olfT8l pk9IuioPd #k3H7A gA6rPka 74pZSVy1t #DDefKiP0a #nz0 #eyxNl4I GVJgBmRL P53oo Y9Jz3L BNqEpkCwi</description>
+          <location>
+            <latitude>50.0</latitude>
+            <longitude>88.0</longitude>
+          </location>
+        </videoDescription>
+      </videoDescriptionList>
+     </profile>
+    </taskDetails>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="addTask" service="ca">
+     <status>ok</status>
+    </response>
+    
+**taskFinished (Summarizer -> Front-end):**
+
+    Example Query:
+    
+    POST /rest/ca/taskFinished
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskResults>
+     <taskId>1</taskId>
+     <taskType>TWITTER_PROFILE_SUMMARIZATION</taskType>
+     <backendId>0</backendId>
+     <status>COMPLETED</status>
+     <message>Summarization completed successfully.</message>
+     <objectList>
+      <object>
+       <objectId>123</objectId>
+       <objectType>KEYWORD</objectType>
+       <status>CANDIDATE</status>
+       <backendId>0</backendId>
+       <value>cute</value>
+       <confidence>9.8058747237</confidence>
+       <rank>0</rank>
+      </object>
+     </objectList>
+     <mediaList>
+      <media>
+       <UID>0</UID>
+       <objectList>
+        <object>
+         <objectId>124</objectId>
+         <objectType>KEYWORD</objectType>
+         <status>CANDIDATE</status>
+         <backendId>0</backendId>
+         <value>biking</value>
+         <confidence>4.58747237</confidence>
+         <rank>0</rank>
+         <mediaType>PHOTO</mediaType>
+        </object>
+       </objectList>
+      </media>
+     </mediaList>
+    </taskResults>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="taskFinished" service="ca">
+     <status>ok</status>
+    </response>
+    
+
+## 3.10 User Feedback
+
+When user updates the details of his or her photos, a feedback task may be generated by the front-end. The analysis back-ends may or may not respond to the given feedback. If the feedback affected photos that were not included in the original task, these can be added by the analysis back-end to the results (_taskFinished_ method). If the analysis back-end does not have anything to respond, it does not need to call _taskFinished_ method. Responding with a proper status code without results is accepted and will simply update the task status on the front-end.
+
+### 3.10.1 Diagrams
+
+![User Feedback](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_feedback.png)
+
+### 3.10.2 Examples
+
+**updatePhotos (Client -> Front-end):**
+
+    The feedback process is initialized by the user (or client) by calling updatePhotos on the front-end, which will trigger the generation of applicable Feedback Tasks, if needed. In this example the user has both rejected and confirmed a keyword. Note that the second object has name element, which can be used to declare clear text description of a keyword. This description can be added by the user, or by the system.
+    
+    Example Query:
+    
+    POST /rest/ca/updatePhotos
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <mediaList>
+     <media>
+      <UID>1</UID>
+      <serviceId>0</serviceId>
+      <userId>1</userId>
+      <url>http://example.org/photo.jpg</url>
+      <credits>Creative Commons</credits>
+      <name>Photo</name>
+      <description>ugly photo</description>
+      <visibility>PRIVATE</visibility>
+      <mediaType>PHOTO</mediaType>
+      <objectList>
+       <object>
+        <objectId>123</objectId>
+        <objectType>KEYWORD</objectType>
+        <status>USER_REJECTED</status>
+        <backendId>0</backendId>
+        <value>cute</value>
+        <confidence>1</confidence>
+        <rank>0</rank>
+        <visualObjectId>1</visualObjectId>
+        <mediaType>PHOTO</mediaType>
+       </object>
+       <object>
+        <objectId>124</objectId>
+        <objectType>KEYWORD</objectType>
+        <status>USER_CONFIRMED</status>
+        <backendId>0</backendId>
+        <value>ugly</value>
+        <name>hideous</name>
+        <confidence>1</confidence>
+        <rank>0</rank>
+        <visualObjectId>1</visualObjectId>
+        <mediaType>PHOTO</mediaType>
+       </object>
+      </objectList>
+     </media>
+    </mediaList>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="updatePhotos" service="ca">
+     <status>ok</status>
+    </response>
+    
+**addTask (Front-end -> Analysis Back-end):**
+
+    Example Query:
+    
+    POST /rest/ca/addTask
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskDetails>
+     <taskId>1</taskId>
+     <taskType>FEEDBACK</taskType>
+     <backendId>0</backendId>
+     <userId>1</userId>
+     <userConfidence>1</userConfidence>
+     <callbackUri>http://fe.example.org/rest/ca/taskFinished</callbackUri>
+     <mediaList>
+      <media>
+       <UID>1</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=1&amp;service_id=0</url>
+       <credits>Creative Commons</credits>
+       <name>Photo</name>
+     <description>ugly photo</description>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+     <objectList>
+      <object>
+       <objectId>123</objectId>
+       <objectType>KEYWORD</objectType>
+       <status>USER_REJECTED</status>
+       <backendId>0</backendId>
+       <value>cute</value>
+       <confidence>1</confidence>
+       <rank>0</rank>
+       <visualObjectId>1</visualObjectId>
+       <mediaType>PHOTO</mediaType>
+      </object>
+      <object>
+       <objectId>124</objectId>
+       <objectType>KEYWORD</objectType>
+       <status>USER_CONFIRMED</status>
+       <backendId>0</backendId>
+       <value>ugly</value>
+       <name>hideous</name>
+       <confidence>1</confidence>
+       <rank>0</rank>
+       <visualObjectId>1</visualObjectId>
+       <mediaType>PHOTO</mediaType>
+      </object>
+     </objectList>
+      </media>
+     </mediaList>
+    </taskDetails>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="addTask" service="ca">
+     <status>ok</status>
+    </response>
+    
+**taskFinished (Analysis Back-end -> Front-end):**
+
+    Example Query:
+    
+    POST /rest/ca/taskFinished
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskResults>
+     <taskId>1</taskId>
+     <taskType>FEEDBACK</taskType>
+     <backendId>0</backendId>
+     <status>COMPLETED</status>
+     <message>Feedback affected other photos.</message>
+     <mediaList>
+      <media>
+       <UID>2</UID>
+       <serviceId>0</serviceId>
+       <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=2&amp;service_id=0</url>
+       <backendStatusList>
+        <backendStatus>
+         <backendId>0</backendId>
+         <status>COMPLETED</status>
+         <message>Keyword updated based on user feedback.</message>
+        </backendStatus>
+       </backendStatusList>
+       <objectList>
+        <object>
+         <objectId>125</objectId>
+         <objectType>KEYWORD</objectType>
+         <status>CANDIDATE</status>
+         <backendId>0</backendId>
+         <value>ugly</value>
+         <confidence>0.75</confidence>
+         <rank>0</rank>
+         <visualObjectId>1</visualObjectId>
+         <mediaType>PHOTO</mediaType>
+        </object>
+       </objectList>
+      </media>
+     </mediaList>
+    </taskResults>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="taskFinished" service="ca">
+     <status>ok</status>
+    </response>
+    
