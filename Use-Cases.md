@@ -450,3 +450,123 @@ This example assumes that account connection has already been made using the Fro
      <status>ok</status> 
     </response>
 
+## 3.4 Facebook Profile Summarization Feedback
+
+This use case is for scheduling summarization feedback tasks on the analysis back-
+ends. The tasks are generated automatically when gives feedback (i.e. ranks the 
+tags) on the previously generated tags.
+
+### 3.4.1 Diagrams
+
+![Facebook Summarization Feedback](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_text_summarization_feedback.png)
+
+### 3.4.2 Examples
+
+**setRank (Client -> Front-end):**
+
+    Example Query: 
+     
+    POST /rest/fbj/setRank?rank=1:100,2:-10 
+     
+    Example Result: 
+     
+    <?xml version="1.0" encoding="UTF-8"?> 
+    <response service="fbj" method="setRank"> 
+     <status>ok</status> 
+    </response> 
+
+**addTask (Front-End -> Summarizer):**
+
+    Example Query: 
+     
+    POST /rest/fbj/addTask 
+    Content-Type: text/xml; charset=UTF-8 
+     
+    [HTTP BODY STARTS] 
+    <?xml version="1.0" encoding="UTF-8"?> 
+    <taskDetails> 
+     <taskId>1</taskId> 
+     <taskType>FACEBOOK_PROFILE_SUMMARIZATION</taskType> 
+     <backendId>0</backendId> 
+     <userId>1</userId> 
+     <callbackUri>http://fe.example.org/rest/ca/taskFinished</callbackUri> 
+     <objectList> 
+      <object> 
+       <objectId>123</objectId> 
+       <objectType>KEYWORD</objectType> 
+       <status>CANDIDATE</status> 
+       <backendId>0</backendId> 
+       <value>cute</value> 
+       <confidence>9.8058747237</confidence> 
+       <rank>0</rank> 
+       <visualObjectId>1</visualObjectId> 
+      </object> 
+     </objectList> 
+    </taskDetails> 
+    [HTTP BODY ENDS] 
+     
+    Example Result: 
+     
+    <?xml version="1.0" encoding="UTF-8"?> 
+    <response method="addTask" service="fbj"> 
+     <status>ok</status> 
+    </response>
+
+Note that the Facebook Summarization Feedback tasks may not produce any results, 
+and thus, no further communication is needed. Responding with  taskFinished is not 
+required. Responding with a proper status code without results is accepted and will 
+simply update the analysis status on the front-end. 
+
+## 3.5 File Upload and Analysis
+
+This use case is for uploading a file to the service and starting a photo analysis task 
+for the file. The example assumes that the uploaded file is an image file of a 
+supported format. This example use case utilizes the default back-ends provided by 
+the system, and omits the parts of the process involving back-ends for simplification.
+
+### 3.5.1 Diagrams
+
+![File Upload and Analysis](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_file_upload_analyze.png)
+
+### 3.5.2 Examples
+
+This example omits the analysis task creation and delivery to the analysis back-ends. 
+ 
+**addFile (Client -> Front-end):**
+
+    Example Query: 
+     
+    POST /rest/fs/addFile 
+     
+    [HTTP BODY STARTS] 
+     
+    [File Contents] 
+     
+    [HTTP BODY ENDS] 
+     
+    Example Result: 
+     
+    <?xml version="1.0" encoding="UTF-8"?> 
+    <response method="addFile" service="fs"> 
+     <fileList> 
+      <file> 
+       <fileId>0</fileId> 
+       <url>http://fe.example.org/00000000-abcd-efgh-ijkl-000000000000.jpg</url> 
+      </file> 
+     </fileList> 
+     <status>ok</status> 
+    </response>
+
+**Add received URL to analysis (Client -> Front-end):**
+
+    Example Query:
+    
+    POST /rest/cos/addUrl?url=http%3A%2F%2Ffe.example.org%2F00000000-abcd-efgh-ijkl-000000000000.jpg
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="addUrl" service="cos">
+     <status>ok</status>
+    </response>
+
