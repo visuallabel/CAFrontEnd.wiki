@@ -95,7 +95,7 @@ This example assumes that connecting an account has already been made by using t
      <status>ok</status>
     </response>
 
-**Retrieve photo (redirect) (Analysis Back-end -> Front-end): **
+**Retrieve photo (redirect) (Analysis Back-end -> Front-end):**
 
     Example Query:
     
@@ -105,7 +105,7 @@ This example assumes that connecting an account has already been made by using t
     
     REDIRECT/PHOTO CONTENT
 
-**taskFinished (Analysis Back-end -> Front-end): **
+**taskFinished (Analysis Back-end -> Front-end):**
 
     Example Query:
     
