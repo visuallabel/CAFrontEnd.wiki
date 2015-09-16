@@ -570,3 +570,348 @@ This example omits the analysis task creation and delivery to the analysis back-
      <status>ok</status>
     </response>
 
+## 3.6 Id-Based Search
+
+This method  requires the  photo UID, which is automatically assigned to each 
+uploaded photo by the front-end. Thus, the method can only use previously uploaded 
+photos as reference. If  the user is not authenticated, only UIDs of public photos can 
+be given as reference and the search will only return photos that are defined public 
+by the users.
+
+### 3.6.1 Diagrams
+
+![Similarity Search by ID](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_similarity_search_by_id.png)
+
+### 3.6.2 Examples
+
+**similarPhotosById (Client -> Front-end):**
+
+    Example Query: 
+     
+    POST /rest/ca/similarPhotosById?uid=1&data_groups=all 
+
+**similarPhotosById (Request; Front-end -> Analysis Back-end):**
+
+    Example Query: 
+     
+    POST /rest/ca/similarPhotosById?uid=1&data_groups=all 
+
+**Final Result (Response; Analysis Back-end -> Front-end):**
+
+    Final Search Result: 
+     
+    <?xml version="1.0" encoding="UTF-8"?> 
+    <response method="similarPhotosById" service="ca"> 
+     <status>ok</status> 
+     <mediaList> 
+      <media> 
+       <UID>1</UID> 
+       <objectList> 
+        <object> 
+         <objectId>123</objectId> 
+         <objectType>KEYWORD</objectType> 
+         <status>CANDIDATE</status> 
+         <backendId>0</backendId> 
+         <value>cute</value> 
+         <confidence>0.5</confidence> 
+         <rank>0</rank> 
+         <visualObjectId>1</visualObjectId> 
+         <mediaType>PHOTO</mediaType> 
+        </object> 
+       </objectList> 
+      </media> 
+     </mediaList> 
+    </response>
+
+**Final Result (Front-end -> Client):**
+
+    The results may include a combined result set received from multiple analysis 
+    back-ends. In this example case only the results provided by a single back-end 
+    is shown. 
+     
+     
+    Final Search Result to Client: 
+     
+    <?xml version="1.0" encoding="UTF-8"?> 
+    <response method="similarPhotosById" service="ca"> 
+     <status>ok</status> 
+     <mediaList> 
+      <media> 
+       <UID>1</UID> 
+       <objectList> 
+        <object> 
+         <objectId>123</objectId> 
+         <objectType>KEYWORD</objectType> 
+         <status>CANDIDATE</status> 
+         <backendId>0</backendId> 
+         <value>cute</value> 
+         <confidence>0.5</confidence> 
+         <rank>0</rank> 
+         <visualObjectId>1</visualObjectId> 
+         <mediaType>PHOTO</mediaType> 
+        </object> 
+       </objectList> Tampere University of Technology    24 (45) 
+      </media> 
+     </mediaList> 
+    </response>
+
+## 3.7 Keyword-Based Search
+
+By using the keyword based search, the user can search photos which are related to each other by keywords.
+
+### 3.7.1 Diagrams
+
+![Keyword-Based Search.](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_keyword_search.png)
+
+### 3.7.2 Examples
+
+    In this example, the optional result_info data group is used to request 
+    additional information about the search results. 
+     
+    Example Query: 
+     
+    GET /rest/ca/similarPhotosByKeyword?keywords=cute&data_groups=all,result_info 
+     
+    Example Result: 
+     
+    <?xml version="1.0" encoding="UTF-8"?> 
+     <response method="similarPhotosByKeyword" service="ca"> 
+     <status>ok</status> 
+     <mediaList> 
+      <resultInfo> 
+       <resultCount>1</resultCount> 
+      </resultInfo> 
+      <media> 
+       <UID>1</UID> 
+       <serviceId>0</serviceId> 
+       <userId>1</userId> 
+       <url>http://fe.example.org/rest/ca/r?uid=1&amp;service_id=0</url> 
+       <credits>Creative Commons</credits> 
+       <name>Photo</name> 
+       <description>cute photo</description> 
+       <visibility>PRIVATE</visibility> 
+       <mediaType>PHOTO</mediaType> 
+       <objectList> 
+        <object> 
+         <objectId>123</objectId> 
+         <objectType>KEYWORD</objectType> Tampere University of Technology    26 (45) 
+         <status>CANDIDATE</status> 
+         <backendId>0</backendId> 
+         <value>cute</value> 
+         <confidence>0.5</confidence> 
+         <rank>0</rank> 
+         <visualObjectId>1</visualObjectId> 
+         <mediaType>PHOTO</mediaType> 
+        </object> 
+       </objectList> 
+      </media> 
+     </mediaList> 
+    </response>
+
+## 3.8 Similarity Feedback
+
+User can submit feedback on the similarities of photos. The feedback does not have 
+to relate to an existing search query or task, though in general the feedback is 
+provided for a search query. This use case uses similarity search (id-based search, 
+see  section  3.6)  as an example, but omits the front-end <-> back-end phase (with 
+responses) of the similarity search.  
+The feedback  is sent using the _similarityFeedback_ method, which in turn, will trigger 
+the generation of feedback task, which is sent to analysis back-ends. As with the 
+regular Feedback Task (see  section 3.10) the back-end could reply with additional 
+_taskFinished_ call to update metadata on the front-end. 
+
+### 3.8.1 Diagrams
+
+![Similarity Search Feedback](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/sequences/sequence_similarity_search_feedback.png)
+
+### 3.8.2 Examples
+
+**similarPhotosById (Client -> Front-end):**
+
+    Example Query: 
+     
+    POST /rest/ca/similarPhotosById?uid=1&data_groups=all 
+     
+    Example Result: 
+     
+    <?xml version="1.0" encoding="UTF-8"?>
+     <response method="similarPhotosById" service="ca"> 
+     <status>ok</status> 
+     <mediaList> 
+      <media> 
+       <UID>1</UID> 
+       <serviceId>0</serviceId> 
+       <userId>1</userId> 
+       <url>http://fe.example.org/rest/ca/r?uid=1&amp;service_id=0</url> 
+       <credits>Creative Commons</credits> 
+       <name>Photo</name> 
+       <description>cute photo</description> 
+       <visibility>PRIVATE</visibility> 
+       <mediaType>PHOTO</mediaType> 
+       <objectList> 
+        <object> 
+         <objectId>123</objectId> 
+         <objectType>KEYWORD</objectType> 
+         <status>CANDIDATE</status> 
+         <backendId>0</backendId> 
+         <value>cute</value> 
+         <confidence>0.5</confidence> 
+         <rank>0</rank> 
+         <visualObjectId>1</visualObjectId> 
+         <mediaType>PHOTO</mediaType> 
+        </object> 
+       </objectList> 
+      </media> 
+      <media> 
+       <UID>2</UID> 
+       <serviceId>0</serviceId> 
+       <userId>1</userId> 
+       <url>http://fe.example.org/rest/ca/r?uid=2&amp;service_id=0</url>  
+       <credits>Creative Commons</credits> 
+       <name>Photo</name> 
+       <description>cute photo</description> 
+       <visibility>PRIVATE</visibility> 
+       <mediaType>PHOTO</mediaType> 
+       <objectList> 
+        <object> 
+         <objectId>124</objectId> 
+         <objectType>KEYWORD</objectType> 
+         <status>USER_CONFIRMED</status> 
+         <backendId>0</backendId> 
+         <value>cute</value> 
+         <confidence>0.7</confidence> 
+         <rank>0</rank> 
+         <visualObjectId>1</visualObjectId> 
+         <mediaType>PHOTO</mediaType> 
+        </object> 
+       </objectList> 
+      </media> 
+     </mediaList> 
+    </response> 
+     
+    In practice, the query is first send to applicable back-ends, and based on the 
+    back-end responses the client response is generated. This phase is omitted for 
+    simplicity. See the example in id-based search for full listing (section 3.6).
+
+**similarityFeedback (Client -> Front-end):**
+
+    Example Query:
+    
+    POST /rest/ca/similarityFeedback
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <feedbackList>
+     <mediaList>
+      <media>
+       <UID>1</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=1&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+     </mediaList>
+     <similarMediaList>
+      <media>
+       <UID>2</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=2&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+       <UID>3</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=3&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+     </similarMediaList>
+     <dissimilarMediaList>
+      <media>
+       <UID>4</UID>
+     <serviceId>0</serviceId>
+     <userId>2</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=4&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+     </dissimilarMediaList>
+    </feedbackList>
+    [HTTP BODY ENDS]
+    
+    Note that the feedback items are not limited to the content of the original query. In this example the client provides similarity feedback containing photos with UID 3 and 4 even though those photos are not part of the original search results. The only limitation is that the client (or user) has the appropriate permissions to access the content provided in the feedback.
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="similarityFeedback" service="ca">
+     <status>ok</status>
+    </response>
+    
+**addTask (Front-end -> Analysis Back-end):**
+
+    Example Query:
+    
+    POST /rest/ca/addTask
+    Content-Type: text/xml; charset=UTF-8
+    
+    [HTTP BODY STARTS]
+    <?xml version="1.0" encoding="UTF-8"?>
+    <taskDetails>
+     <taskId>1</taskId>
+     <taskType>FEEDBACK</taskType>
+     <backendId>0</backendId>
+     <userId>1</userId>
+     <userConfidence>1</userConfidence>
+     <callbackUri>http://fe.example.org/rest/ca/taskFinished</callbackUri>
+     <mediaList>
+      <media>
+       <UID>1</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=1&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+     </mediaList>
+     <similarMediaList>
+      <media>
+       <UID>2</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=2&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+       <UID>3</UID>
+     <serviceId>0</serviceId>
+     <userId>1</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=3&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+     </similarMediaList>
+     <dissimilarMediaList>
+      <media>
+       <UID>4</UID>
+     <serviceId>0</serviceId>
+     <userId>2</userId>
+       <url>http://fe.example.org/rest/ca/r?uid=4&amp;service_id=0</url>
+     <visibility>PRIVATE</visibility>
+     <mediaType>PHOTO</mediaType>
+      </media>
+     </dissimilarMediaList>
+    </taskDetails>
+    [HTTP BODY ENDS]
+    
+    Example Result:
+    
+    <?xml version="1.0" encoding="UTF-8"?>
+    <response method="addTask" service="ca">
+     <status>ok</status>
+    </response>
+    
