@@ -528,7 +528,7 @@ tags) on the previously generated tags.
     </response>
 
 Note that the Facebook Summarization Feedback tasks may not produce any results, 
-and thus, no further communication is needed. Responding with  taskFinished is not 
+and thus, no further communication is needed. Responding with _taskFinished_ is not 
 required. Responding with a proper status code without results is accepted and will 
 simply update the analysis status on the front-end. 
 
@@ -727,12 +727,11 @@ By using the keyword based search, the user can search photos which are related 
 
 User can submit feedback on the similarities of photos. The feedback does not have 
 to relate to an existing search query or task, though in general the feedback is 
-provided for a search query. This use case uses similarity search (id-based search, 
-see  section  3.6)  as an example, but omits the front-end <-> back-end phase (with 
+provided for a search query. This use case uses similarity search ([ID-Based Search](#36-id-based-search)) as an example, but omits the front-end <-> back-end phase (with 
 responses) of the similarity search.  
 The feedback  is sent using the _similarityFeedback_ method, which in turn, will trigger 
 the generation of feedback task, which is sent to analysis back-ends. As with the 
-regular Feedback Task (see  section 3.10) the back-end could reply with additional 
+regular Feedback Task ((User Feedback](#310-user-feedback)) the back-end could reply with additional 
 _taskFinished_ call to update metadata on the front-end. 
 
 ### 3.8.1 Diagrams
@@ -932,7 +931,7 @@ _taskFinished_ call to update metadata on the front-end.
     
 ## 3.9 Twitter Profile Summarization
 
-This use case is for scheduling summarization tasks on the analysis back-ends. The tasks are generated automatically when user connects an external account with profile content, or when content of a previously connected account are synchronized with the Front-end.
+This use case is for scheduling summarization tasks on the analysis back-ends. The tasks are generated automatically when user connects an external account with profile content, or when content of a previously connected account are synchronized with the front-end.
 
 ### 3.9.1 Diagrams
 
@@ -1254,7 +1253,7 @@ When user updates the details of his or her photos, a feedback task may be gener
 
 ## 3.11 User Feedback - Face Recognition
 
-Content-Based Analysis (section 3.1) combined with User Feedback (section 3.10). The only difference is in the transferred visual object metadata. As with the regular feedback, the back-end may (if it wants to update previously submitted metadata, or submit new metadata) or may not respond to the feedback provided by the user by calling _taskFinished_ on the front-end. Responding with a proper status code without results is accepted and will simply update the task status on the front-end.
+Content-Based Analysis ([Content-Based Analysis](#31-content-based-analysis)) combined with User Feedback ([User Feedback](#310-user-feedback)). The only difference is in the transferred visual object metadata. As with the regular feedback, the back-end may (if it wants to update previously submitted metadata, or submit new metadata) or may not respond to the feedback provided by the user by calling _taskFinished_ on the front-end. Responding with a proper status code without results is accepted and will simply update the task status on the front-end.
 
 ### 3.11.1 Diagrams
 
