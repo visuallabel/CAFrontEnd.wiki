@@ -14,7 +14,7 @@
 [3.8 Similarity Feedback](#38-similarity-feedback)  
 [3.9 Twitter Profile Summarization](#39-twitter-profile-summarization)  
 [3.10 User Feedback](#310-user-feedback)  
-[3.11 User Feedback - Face Recognition](#311-user-feedback-face-recognition)  
+[3.11 User Feedback - Face Recognition](#311-user-feedback---face-recognition)  
 
 # 1 Introduction
 
