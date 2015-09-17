@@ -1,11 +1,14 @@
+# Table of Contents  
+[1 Introduction](#1-introduction)  
+[2 Authentication](#2-authentication)  
+[2.1 Client Authentication](#2.2-back-end-authentication)  
+[3 Use cases](#3-use-cases)  
+
 # 1 Introduction
 
 This page is contains use cases for the Content Analysis (CA) API interfaces. The purpose of the documentation is to illustrate the use of APIs needed to implement basic use cases required for content analysis ecosystem: uploading content; executing content analysis on the service back-ends; and retrieving content – or content metadata – based on search terms provided by a client (or user). In the scope of this documentation _content_ is limited to photographs (image-based content). The ecosystem is illustrated in the picture below, with related partner organization included.
 
 ![VisualLabel Ecosystem](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/D2I_M_Architecture-2538.png)
-
-
-
 
 
 # 2 Authentication
