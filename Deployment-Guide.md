@@ -37,6 +37,8 @@ https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml
 - clean - remove the compiled files (clean path)
 - deploy - build, package and deploy the web application to the address specified in the build.properties
 
+https://ant.apache.org/manual/running.html for using Ant with your preferred IDE, you should consult the IDE's documentation.
+
 # 4 Ansibles
 
 placeholder
