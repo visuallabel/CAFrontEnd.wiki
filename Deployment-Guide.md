@@ -18,13 +18,17 @@ The directory [solr](https://github.com/visuallabel/CAFrontEnd/tree/master/db_sc
 
 ## 2.4 Configuration files
 
-configuration files (https://github.com/visuallabel/CAFrontEnd/tree/master/conf)
-- no need to touch the xml files in basic use cases, they contain the core configuration for the platform,
-except https://github.com/visuallabel/CAFrontEnd/blob/master/conf/log4j2.xml which can be used to modify the logging level and behavior
- - https://github.com/visuallabel/CAFrontEnd/blob/master/conf/database.properties
-- https://github.com/visuallabel/CAFrontEnd/blob/master/conf/quartz.properties
-- https://github.com/visuallabel/CAFrontEnd/blob/master/conf/fuzzy.properties
-- https://github.com/visuallabel/CAFrontEnd/blob/master/conf/system.properties
+The configuration files are located in the directory [conf](https://github.com/visuallabel/CAFrontEnd/tree/master/conf). For basic configuration, there is no need to modify the .xml files, with the exception of [log4j2.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/log4j2.xml), which contains logging configuration. The basic configuration for log output is probably sufficient for most case, though.
+
+The file [database.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/database.properties) includes the username/password configuration for the SQL server as well as the addresses for the both the SQL server and the Solr server, these should be modified to reflect your setup.
+
+The file [quartz.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/quartz.properties) contains configuration options for the task scheduler. The default configuration is should be feasible for most cases, though it is recommended to modify the _org.quartz.threadPool.threadCount_ key to match the core/thread count of your system.
+
+The file [system.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/system.properties) is the primary run-time configuration file. The most important key to change is _core.tut.pori.properties.bind_address_, which is used to create redirect links within the service. The value should be the publicly accessible URL of the service. The address can be either IP address or DNS address. Additionally, the Facebook, Google and Twitter keys should be changes to match the information of your own applications if you plan to use those services.
+
+The file [fuzzy.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/fuzzy.properties) contains configuration for the test back-end implementation (FuzzyVisuals).
+
+Note that, modifications to the configuration files are _not_ updated for the running system, one must always restart the service (web application) for the modifications to take effect.
 
 # 3 Deployment
 
