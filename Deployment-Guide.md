@@ -1,3 +1,5 @@
+TODO table of contents, ansibles chapter
+
 # 1 Introduction
 
 This page contains information on how to deploy the CAFrontEnd front-end platform, and what are the most important configuration files to modify.
@@ -40,20 +42,15 @@ The file [build.properties](https://github.com/visuallabel/CAFrontEnd/blob/maste
 
 `<user username="admin" password="password" roles="manager,manager-script"/>`
 
-The file [build.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml)
-
-https://github.com/visuallabel/CAFrontEnd/blob/master/build.properties
-- the user for tomcat needs the permissions the required permissions for deploying the application. the permission names depend on the version of tomcat you are using, but an example case would be:
-e.g. in tomcat-users.xml <user username="admin" password="password" roles="manager,manager-script"/>
-https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml
-- debug - print the used configuration variables
-- diagnostics - print information about the build environment
-- clean - remove the compiled files (clean path)
-- deploy - build, package and deploy the web application to the address specified in the build.properties
+The file [build.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml) is the build file you should use with Apache Ant. There file syntax uses the default Ant template, and there are four main build targets you can take advantage of:
+* debug, this target can be used to print the configuration variables used by Ant.
+* diagnostics, this target shows information about the build environment.
+* clean, this target removes the compiled files and cleans the build path.
+* deploy, this target will build, package and deploy the service (web application) to the address specified in the [build.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/build.properties) file.
 
 # 4 Ansibles
 
-placeholder
+TODO
 
 # 5 IDEs
 
