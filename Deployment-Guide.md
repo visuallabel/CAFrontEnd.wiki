@@ -42,11 +42,12 @@ The file [build.properties](https://github.com/visuallabel/CAFrontEnd/blob/maste
 
 `<user username="admin" password="password" roles="manager,manager-script"/>`
 
-The file [build.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml) is the build file you should use with Apache Ant. There file syntax uses the default Ant template, and there are four main build targets you can take advantage of:
+The file [build.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml) is the build file you should use with Apache Ant. There file syntax uses the default Ant template, and there are five main build targets you can take advantage of:
+* clean, this target removes the compiled files and cleans the build path.
 * debug, this target can be used to print the configuration variables used by Ant.
 * diagnostics, this target shows information about the build environment.
-* clean, this target removes the compiled files and cleans the build path.
 * deploy, this target will build, package and deploy the service (web application) to the address specified in the [build.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/build.properties) file.
+* package, this is similar to the deploy target, but it finishes after the webapp (.war file) has been created.
 
 ## 3.2 Ansible scripts
 
