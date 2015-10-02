@@ -17,6 +17,7 @@ ansibles
 
 db scripts
 - solr
+ - the actual location of the solr files depends on the solr version, in version 5.X.X you can simply copy all the files to /YOUR_SOLR_ROOT/server/solr/ and the cores should appear in solr. Solr restart might be required.
 - sql (https://github.com/visuallabel/CAFrontEnd/tree/master/db_scripts/sql)
   - databases.txt (the table structure) https://github.com/visuallabel/CAFrontEnd/blob/master/db_scripts/sql/databases.txt
   - ca_initial.sql (content analysis service tables) https://github.com/visuallabel/CAFrontEnd/blob/master/db_scripts/sql/ca_initial.sql
