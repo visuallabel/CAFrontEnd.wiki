@@ -36,7 +36,7 @@ Note that, modifications to the configuration files are _not_ updated for the ru
 
 The default build and deployment scripts use Apache Ant, and assume that the service is deployed to Apache Tomcat. It is also possible to deploy the service to other containers, though there are existing scripts only for Ant+Tomcat configuration. The [manual](https://ant.apache.org/manual/running.html) for Ant includes the basics for using Ant for deployment and this guide assumes that the reader has a basic understanding of the workings of the Ant tool. For using Ant with your preferred IDE (e.g. Eclipse), you should consult the IDE's documentation.
 
-## 3.1 Files
+## 3.1 Build files
 
 The file [build.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/build.properties) contains the configuration options for building and deploying the platform using Apache Ant. The file contains the paths, addresses and username/password configuration for Tomcat and you should update the values to match your installation. Additionally, you should modify (if you haven't already done so) the configuration of your Tomcat installation to allow access to the manager web application. The actual permissions required depends on the version of Tomcat you are using, but in general, modifying the file _conf/tomcat-users.xml_ in your Tomcat's installation directory by adding the line shown below should be sufficient.
 
@@ -48,7 +48,7 @@ The file [build.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/build
 * clean, this target removes the compiled files and cleans the build path.
 * deploy, this target will build, package and deploy the service (web application) to the address specified in the [build.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/build.properties) file.
 
-# 4 Ansibles
+## 3.2 Ansible scripts
 
 TODO
 
