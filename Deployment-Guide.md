@@ -5,7 +5,13 @@ https://github.com/visuallabel/CAFrontEnd/tree/master/lib
 - everything except websocket-api.jar & servlet-api.jar
 
 https://github.com/visuallabel/CAFrontEnd/blob/master/build.properties
+- the user for tomcat needs the permissions the required permissions for deploying the application. the permission names depend on the version of tomcat you are using, but an example case would be:
+e.g. in tomcat-users.xml <user username="admin" password="password" roles="manager,manager-script"/>
 https://github.com/visuallabel/CAFrontEnd/blob/master/build.xml
+- debug - print the used configuration variables
+- diagnostics - print information about the build environment
+- clean - remove the compiled files (clean path)
+- deploy - build, package and deploy the web application to the address specified in the build.properties
 
 ansibles
 
@@ -24,4 +30,10 @@ except https://github.com/visuallabel/CAFrontEnd/blob/master/conf/log4j2.xml whi
 - https://github.com/visuallabel/CAFrontEnd/blob/master/conf/fuzzy.properties
 - https://github.com/visuallabel/CAFrontEnd/blob/master/conf/system.properties
 
+IDEs
+
+Importing the source code as existing ant project to eclipse will probably not
+work. It is better to create a new java project and select the project directory
+to be the source code location (ca_frontend), and set the required build path
+variables manually.
 
