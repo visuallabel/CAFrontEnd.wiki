@@ -1,5 +1,5 @@
 # Table of Contents  
-[1 Introduction](#1-introduction) 
+[1 Introduction](#1-introduction)  
 [2 Files](#2-files) 
 &nbsp;&nbsp;[2.1 Libraries](#21-libraries)  
 &nbsp;&nbsp;[2.2 SQL scripts](#22-sql-scripts)  
@@ -7,7 +7,7 @@
 &nbsp;&nbsp;[2.4 Configuration files](#24-configuration-files)  
 [3 Deployment](#3-deployment) 
 &nbsp;&nbsp;[3.1 Build files](#31-build-files)  
-&nbsp;&nbsp;[3.2 Ansible scripts](#32-ansible-scripts) 
+&nbsp;&nbsp;[3.2 Ansible scripts](#32-ansible-scripts)  
 [4 IDEs](#4-ides) 
 
 # 1 Introduction
