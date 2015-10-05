@@ -61,7 +61,25 @@ The file [build.xml](https://github.com/visuallabel/CAFrontEnd/blob/master/build
 
 ## 3.2 Ansible scripts
 
-TODO
+Deployment of a service to a newly installed operating system (oftentimes in virtualized quests) can be made a lot easier if steps to achieve a sensible environment are automated. This is where Ansible scripts come in handy. Repository [ansible_playbooks/cafrontend](https://github.com/visuallabel/ansible_playbooks/tree/master/cafrontend) contains scripts with the following steps in order to deploy the CAFrontEnd service to a computer running a Debian Jessie.
+
+The Ansible scripts are assumed to be run on a system that
+* has the required SSH keys installed (for accessing Git repositories and for target machines),
+* can connect to the target machines over the network and has access to Internet,
+* and has a sensible Java 8 build environment (including Apache Ant, Git) for compiling the source code locally.
+
+Running the whole ansible playbook can be done with the following command
+
+    $ ansible-playbook -i testing.inventory site.yml
+
+Tasks carried out by specific playbooks:
+* clone the source code repository ([initial-tasks.yml](https://github.com/visuallabel/ansible_playbooks/blob/master/cafrontend/initial-tasks.yml))
+* install, configure and initialize databases (Solr and MySQL, [databases.yml](https://github.com/visuallabel/ansible_playbooks/blob/master/cafrontend/databases.yml))
+* install and configure web utilities (Apache and Tomcat, [services.yml](https://github.com/visuallabel/ansible_playbooks/blob/master/cafrontend/services.yml))
+  * Apache and mod_jk is used in communicating with Tomcat's AJP Connector (mount point defined in [main.yml](https://github.com/visuallabel/ansible_playbooks/blob/master/cafrontend/roles/apache/tasks/main.yml))
+  * the following Apache modules will be disabled: autoindex
+  * the following Apache Tomcat webapps will be removed: docs, examples, host-manager and ROOT
+* Build and deploy front-end source codes and demo web pages ([cafrontend.yml](https://github.com/visuallabel/ansible_playbooks/blob/master/cafrontend/cafrontend.yml))
 
 # 4 IDEs
 
