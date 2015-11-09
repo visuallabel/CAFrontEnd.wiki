@@ -36,7 +36,9 @@ The file [database.properties](https://github.com/visuallabel/CAFrontEnd/blob/ma
 
 The file [quartz.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/quartz.properties) contains configuration options for the task scheduler. The default configuration is should be feasible for most cases, though it is recommended to modify the _org.quartz.threadPool.threadCount_ key to match the core/thread count of your system.
 
-The file [system.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/system.properties) is the primary run-time configuration file. The most important key to change is _core.tut.pori.properties.bind_address_, which is used to create redirect links within the service. The value should be the publicly accessible URL of the service. The address can be either IP address or DNS address. Additionally, the Facebook, Google and Twitter keys should be changes to match the information of your own applications if you plan to use those services.
+The file [system.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/system.properties) is the primary run-time configuration file. The most important key to change is _core.tut.pori.properties.bind_address_, which is used to create redirect links within the service. The value should be the publicly accessible URL of the service. The address can be either IP address or DNS address. 
+
+Additionally, the Facebook ([facebook.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/facebook.properties)), Google ([google.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/google.properties)) and Twitter ([twitter.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/twitter.properties)) keys and settings should be changes to match the information of your own applications if you plan to use those services.
 
 The file [fuzzy.properties](https://github.com/visuallabel/CAFrontEnd/blob/master/conf/fuzzy.properties) contains configuration for the test back-end implementation (FuzzyVisuals).
 
