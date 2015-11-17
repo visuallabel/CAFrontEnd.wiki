@@ -30,7 +30,12 @@ The Front-end is created using the Java programming language, and the source cod
 
 # 3 Back-ends
 
-placeholder
+The framework supports any number of back-ends. The back-ends are classified by capabilities configured on the front-end. The capabilities define the task delivery rules - that is, which back-end gets what type of task. In the current specification there are five (5) separate task types. The types are:
+* Analysis, for content analysis of photo and video content.
+* Feedback, for providing feedback for back-end generated tags and search results. The feedback can be utilized by the back-end for improving future analysis results.
+* Photo similarity search, the VisualLabel's version of query-by-example. Can be utilized to perform search queries by providing the search terms in a form of URL to photo file or by directly uploading photographic content.
+* Facebook summarization, for extracting keywords from user's Facebook profile.
+* Twitter summarization, for extracting keywords from user's Twitter profile.
 
 ## 3.1 MUVIS
 
