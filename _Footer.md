@@ -1,1 +1,1 @@
-Copyright 2015 Tampere University of Technology, Pori Unit
+Copyright 2015 Tampere University of Technology, Pori Department
