@@ -36,6 +36,7 @@ The framework supports any number of back-ends. The back-ends are classified by 
 * Photo similarity search, the VisualLabel's version of query-by-example. Can be utilized to perform search queries by providing the search terms in a form of URL to photo file or by directly uploading photographic content.
 * Facebook summarization, for extracting keywords from user's Facebook profile.
 * Twitter summarization, for extracting keywords from user's Twitter profile.
+The types can also be thought to represent the features of the VisualLabel framework. Each back-end can support one or more task types. The back-ends and their features are explained in the sub-chapters below.
 
 ## 3.1 MUVIS
 
