@@ -36,24 +36,23 @@ The framework supports any number of back-ends. The back-ends are classified by 
 * Photo similarity search, the VisualLabel's version of query-by-example. Can be utilized to perform search queries by providing the search terms in a form of URL to photo file or by directly uploading photographic content.
 * Facebook summarization, for extracting keywords from user's Facebook profile.
 * Twitter summarization, for extracting keywords from user's Twitter profile.
+
 The types can also be thought to represent the features of the VisualLabel framework. Each back-end can support one or more task types. The back-ends and their features are explained in the sub-chapters below.
 
 ## 3.1 MUVIS
 
-placeholder
+The MUVIS analysis back-end can be utilized for keyword extraction, face detection and content-based similarity search. The source code repository for the back-end can be found [here](https://github.com/visuallabel/MUVIS).
 
-https://github.com/visuallabel/MUVIS
+More information on MUVIS can be found in the system's own [web page](http://muvis.cs.tut.fi).
+
 
 ## 3.2 PicSOM
 
-placeholder
+The MUVIS analysis back-end can be utilized for keyword extraction and face detection. The source code repository for the back-end can be found [here](https://github.com/visuallabel/PicSOM).
 
-https://github.com/visuallabel/PicSOM
+More information on PicSOM can be found at the [The Content-Based Image and Information Retrieval Group](http://research.ics.aalto.fi/cbir/) web page or trying out the [demo page](http://picsom.ics.aalto.fi/picsom).
+
 
 ## 3.3 Summarizer
 
-placeholder
-
-https://github.com/visuallabel/summarizer
-
-https://github.com/visuallabel/summarizer_web
+The text summarizer can be used to analyze social media profiles, and to extract keywords from the profile content. The source code repository for the summarizer can be found [here](https://github.com/visuallabel/summarizer) and a minimal web service implementation for testing the summarizer can be found [here](https://github.com/visuallabel/summarizer_web).
