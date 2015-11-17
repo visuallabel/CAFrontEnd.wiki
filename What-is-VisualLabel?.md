@@ -5,8 +5,8 @@ Welcome to the VisualLabel front-end wiki page! The wiki contains useful informa
 [2 Front-end](#2-front-end)  
 [3 Back-ends](#3-back-ends)  
 &nbsp;&nbsp;[3.1 MUVIS](#31-muvis)  
-&nbsp;&nbsp;[3.1 PicSOM](#31-picsom)  
-&nbsp;&nbsp;[3.1 Summarizer](#31-summarizer)  
+&nbsp;&nbsp;[3.1 PicSOM](#32-picsom)  
+&nbsp;&nbsp;[3.1 Summarizer](#33-summarizer)  
 
 # 1 Introduction
 
