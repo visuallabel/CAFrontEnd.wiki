@@ -1,4 +1,4 @@
-Welcome to the VisualLabel front-end wiki page! The wiki contains useful information about the front-end implementation and of the VisualLabel service in general.
+Welcome to the VisualLabel front-end wiki page! The wiki contains useful information about the VisualLabel service.
 
 # Table of Contents  
 [1 Introduction](#1-introduction)  
@@ -13,6 +13,19 @@ Welcome to the VisualLabel front-end wiki page! The wiki contains useful informa
 placeholder
 
 http://www.datatointelligence.fi/
+
+The ecosystem is illustrated in the picture below, with related partner organization included.
+
+![VisualLabel Ecosystem](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/D2I_M_Architecture-2538.png)
+
+placeholder
+
+![The service in a nutshell.](https://github.com/visuallabel/visuallabel.github.io/blob/master/wiki/images/task_analysis.png)
+
+photos -> photos, videos
+picasa -> 3rd party content service
+
+placeholder
 
 # 2 Front-end
 
