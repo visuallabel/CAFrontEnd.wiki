@@ -12,9 +12,20 @@ Welcome to the VisualLabel front-end wiki page! The wiki contains useful informa
 
 placeholder
 
+http://www.datatointelligence.fi/
+
 # 2 Front-end
 
 placeholder
+
+http://visuallabel.github.io/javadoc/visuallabel/documents.html
+http://visuallabel.github.io/javadoc/visuallabel/index.html
+
+https://github.com/visuallabel/ansible_playbooks
+
+https://github.com/visuallabel/frontend_html
+
+https://github.com/visuallabel/CAFrontEnd
 
 # 3 Back-ends
 
@@ -24,11 +35,18 @@ placeholder
 
 placeholder
 
+https://github.com/visuallabel/MUVIS
+
 ## 3.2 PicSOM
 
 placeholder
+
+https://github.com/visuallabel/PicSOM
 
 ## 3.3 Summarizer
 
 placeholder
 
+https://github.com/visuallabel/summarizer
+
+https://github.com/visuallabel/summarizer_web
