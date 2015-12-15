@@ -1,5 +1,3 @@
-placeholder
+The  Application Programming Interface (API) specification for VisualLabel can be found from two separate places. This wiki contains the basic [use cases](https://github.com/visuallabel/CAFrontEnd/wiki/Use-Cases) with full query and response examples.
 
-full javadoc APIs: http://visuallabel.github.io/javadoc/visuallabel/index.html
-
-service (network) api documentation, automatically generated: http://visuallabel.github.io/javadoc/visuallabel/documents.html
+Additionally, the source code API documentation is available as automatically generated [Javadoc](http://visuallabel.github.io/javadoc/visuallabel/index.html) format. The query and response examples listed in the use case page can also be found within the Javadoc documentation and from the [convenience page](http://visuallabel.github.io/javadoc/visuallabel/documents.html).
