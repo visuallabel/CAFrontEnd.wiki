@@ -6,10 +6,9 @@ Demonstration of the Smart Photo Service web application. Shows the basic featur
 
 [![Smart Photo Service Demo](http://img.youtube.com/vi/yoSgyPsJLuc/0.jpg)](https://www.youtube.com/watch?v=yoSgyPsJLuc "Smart Photo Service Demo")
 
+### PicSOM Automatic Multimodal Content Analysis
 
+Demonstration of PicSOM Automatic Multimodal Content Analysis utilized in DIGILE D2I Multimedia VisualLabel project.
 
-https://www.youtube.com/watch?v=PYuSZTU78DY
-http://img.youtube.com/vi/PYuSZTU78DY/0.jpg
-
-
+[![PicSOM Automatic Multimodal Content Analysis](http://img.youtube.com/vi/PYuSZTU78DY/0.jpg)](https://www.youtube.com/watch?v=PYuSZTU78DY "PicSOM Automatic Multimodal Content Analysis")
 
